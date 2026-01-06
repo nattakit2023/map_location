@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Spin } from "antd";
-import { axiosInstance } from "../../service/axiosInstance/axiosInstance";
+// import { axiosInstance } from "../../service/axiosInstance/axiosInstance";
 
 const RequireAuth = ({ children }) => {
   const navigate = useNavigate();
@@ -13,8 +13,10 @@ const RequireAuth = ({ children }) => {
     const checkauth = async () => {
       return;
     };
-    if (getItem.token == undefined) {
-      navigate("/authentication/login");
+    const num = 1;
+    if (num == 1) {
+      setIsLoading(false);
+      navigate("/authentication/explore");
     } else {
       const res = checkauth();
     }
