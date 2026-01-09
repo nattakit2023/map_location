@@ -1,6 +1,6 @@
 import type React from "react";
 import { useNavigate } from "react-router-dom";
-import "./explore.css";
+import "../authentication.css";
 import { Image, Button, Typography, Flex } from "antd";
 import { SendOutlined } from "@ant-design/icons";
 
@@ -25,7 +25,7 @@ const Explore: React.FC = () => {
         align="center"
         vertical
         // gap="small"
-        className="front_background"
+        className="front_background_80"
       >
         <Image
           src="https://www.scgroupthai.com/images/client/scm.png"
