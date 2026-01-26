@@ -7,9 +7,10 @@ import RequireAuth from "../src/authentication/requireauth/requireauth.tsx";
 import Authentication from "./components/Authentication.tsx";
 import Login from "../src/authentication/login/login.tsx";
 import Explore from "./authentication/explore/explore.tsx";
+import Dashboard from "./components/Dashbaord/Dashboard.tsx";
 
 const container = document.getElementById("root");
-const root = ReactDom.createRoot(container);
+const root = ReactDom.createRoot(container!);
 
 root.render(
   <React.StrictMode>
@@ -23,7 +24,9 @@ root.render(
                 <App />
               </RequireAuth>
             }
-          ></Route>
+          >
+            <Route index path="/dashboard" element={<Dashboard />} />
+          </Route>
           <Route path="authentication" element={<Authentication />}>
             <Route path="explore" element={<Explore />} />
             <Route path="login" element={<Login />} />

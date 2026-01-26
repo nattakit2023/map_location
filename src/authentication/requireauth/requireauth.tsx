@@ -1,28 +1,25 @@
-import { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Spin } from "antd";
 // import { axiosInstance } from "../../service/axiosInstance/axiosInstance";
 
-const RequireAuth = ({ children }) => {
+interface RequireAuthProps {
+  children: React.ReactNode;
+}
+
+const RequireAuth: React.FC<RequireAuthProps> = ({ children }) => {
   const navigate = useNavigate();
-  const [isLoading, setIsLoading] = useState(true);
   const location = useLocation();
-
+  
+  const getItem = localStorage.getItem("token");
+  
   useEffect(() => {
-    const getItem = localStorage.getItem("data")?.split(",");
-    const checkauth = async () => {
-      return;
-    };
-    const num = 1;
-    if (num == 1) {
-      setIsLoading(false);
+    if (getItem == undefined) {
       navigate("/authentication/explore");
-    } else {
-      const res = checkauth();
     }
-  }, [location.pathname]);
+  }, [getItem, navigate, location.pathname]);
 
-  return isLoading ? <Spin /> : children;
+  return getItem == undefined ? <Spin /> : children;
 };
 
 export default RequireAuth;

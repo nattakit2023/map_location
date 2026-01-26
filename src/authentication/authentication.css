@@ -43,22 +43,27 @@ input {
 }
 
 .login_left {
-    margin-left: 3em;
+    margin-left: 6em;
     margin-top: 6em;
 }
 
 .login_right {
-    width: 60%;
+    width: 70%;
     height: 100vh;
 }
 
 .login_right .text {
     width: 100%;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 .login_right .text button {
     width: 50%;
     font-size: 18px;
-    background-color: gradiet;
+    font-weight: 600;
+    background-color: #FC6A03;
+}
+
+.login_right .text button:hover{
+    background-color: #FA8128 !important;
 }

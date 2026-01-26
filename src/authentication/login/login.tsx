@@ -1,12 +1,40 @@
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../authentication.css";
-import { Image, Row, Col, Flex, Input, Typography, Button } from "antd";
+import {
+  Image,
+  Row,
+  Col,
+  Flex,
+  Input,
+  Typography,
+  Button,
+  Divider,
+} from "antd";
 
 const { Title, Text } = Typography;
 
+interface LoginType{
+  username: string;
+  password: string;
+}
+
 const Login: React.FC = () => {
   const navigate = useNavigate();
+  const [login, setLogin]  = useState<Partial<LoginType>>({
+    username: "",
+    password: ""
+  });
+
+  const handleFormSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log(login);
+    if (login.username === "admin" && login.password === "admin") {
+      localStorage.setItem("token", "Secret001");
+      navigate("/dashboard");
+    }
+  };
+
   return (
     <div>
       <div className="background_image">
@@ -20,14 +48,32 @@ const Login: React.FC = () => {
       </div>
       <div>
         <Row className="front_background_100">
-          <Col span={15}>
+          <Col span={14}>
             <Image
-              src="../../../public/assets/logo/SC_Group.png"
+              src="../../../public/assets/logo/SC_Group_White.png"
               alt="Logo"
               className="login_left"
               width="15%"
               preview={false}
             />
+          </Col>
+          <Col span={1}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                height: "100%",
+              }}
+            >
+              <Divider
+                type="vertical"
+                style={{
+                  height: "50%",
+                  borderInlineStart: "2px solid white",
+                  top: "25%",
+                }}
+              />
+            </div>
           </Col>
           <Col span={9}>
             <Flex
@@ -36,57 +82,26 @@ const Login: React.FC = () => {
               align="center"
               vertical
             >
-              <div className="text">
-                <Flex align="end" vertical>
-                  <Text
-                    style={{
-                      fontFamily: "FontSC",
-                      fontSize: "24px",
-                      color: "#FFFFFF",
-                    }}
-                  >
-                    Smart Ship Solution
-                  </Text>
-                  <Text
-                    style={{
-                      fontFamily: "FontSCdescript",
-                      fontSize: "14px",
-                      color: "#FFFFFF",
-                    }}
-                  >
-                    2021 SCM and all rights reserved.
-                  </Text>
-                </Flex>
-              </div>
-              <div className="text">
-                <Row>
-                  <Col span={6}>
-                    <Text>Username</Text>
-                  </Col>
-                  <Col span={18}>
-                    <Input style={{ backgroundColor: "transparent" }}></Input>
-                  </Col>
-                </Row>
-              </div>
-              <div className="text">
-                <Input style={{ backgroundColor: "transparent" }}></Input>
-              </div>
-
-              <div className="text">
-                <Flex justify="end">
-                  <Button type="primary">Login</Button>
-                </Flex>
-              </div>
-              <div className="text">
-                <Flex justify="end">
-                  <Text
-                    style={{
-                      fontFamily: "FontSCdescript",
-                      fontSize: "14px",
-                      color: "#CCCCCC",
-                    }}
-                  >
-                    Designed by{" "}
+              <div
+                style={{
+                  backgroundColor: "rgba(255,255,255,0.2)",
+                  // border: "0.5px solid white",
+                  borderRadius: "10px",
+                  backdropFilter: "blur(10px)",
+                  padding: "10px 30px",
+                }}
+              >
+                <div className="text">
+                  <Flex align="end" vertical>
+                    <Text
+                      style={{
+                        fontFamily: "FontSC",
+                        fontSize: "24px",
+                        color: "#FFFFFF",
+                      }}
+                    >
+                      Smart Ship Solution
+                    </Text>
                     <Text
                       style={{
                         fontFamily: "FontSCdescript",
@@ -94,10 +109,96 @@ const Login: React.FC = () => {
                         color: "#FFFFFF",
                       }}
                     >
-                      Ship Expert V1.1
+                      2021 SCM and all rights reserved.
                     </Text>
-                  </Text>
-                </Flex>
+                  </Flex>
+                </div>
+                <div className="text">
+                  <Row justify="center" align="middle" gutter={[16, 24]}>
+                    <Col span={6}>
+                      <Title
+                        level={5}
+                        style={{
+                          margin: 0,
+                          color: "#FFFFFF",
+                          fontSize: "18px",
+                        }}
+                      >
+                        Username
+                      </Title>
+                    </Col>
+                    <Col span={18}>
+                      <Input
+                        type="text"
+                        placeholder="Enter your username"
+                        required
+                        onChange={(e) => setLogin({...login, username: e.target.value})}
+                        style={{
+                          backgroundColor: "transparent",
+                          height: "40px",
+                          color: "white",
+                        }}
+                      ></Input>
+                    </Col>
+                    {/*</Row>*/}
+                    {/*</div>
+              <div className="text">*/}
+                    {/*<Row justify="center" align="middle">*/}
+                    <Col span={6}>
+                      <Title
+                        level={5}
+                        style={{
+                          margin: 0,
+                          color: "#FFFFFF",
+                          fontSize: "18px",
+                        }}
+                      >
+                        Password
+                      </Title>
+                    </Col>
+                    <Col span={18}>
+                      <Input
+                        type="password"
+                        placeholder="Enter your password"
+                        required
+                        onChange={(e) => setLogin({...login, password: e.target.value})}
+                        style={{
+                          backgroundColor: "transparent",
+                          height: "40px",
+                          color: "white",
+                        }}
+                      ></Input>
+                    </Col>
+                  </Row>
+                </div>
+
+                <div className="text">
+                  <Flex justify="end">
+                    <Button type="primary" onClick={(e) => handleFormSubmit(e)}>Login</Button>
+                  </Flex>
+                </div>
+                <div className="text">
+                  <Flex justify="end">
+                    <Text
+                      style={{
+                        fontFamily: "FontSCdescript",
+                        fontSize: "14px",
+                        color: "#CCCCCC",
+                      }}
+                    >
+                      Designed by{" "}
+                      <Text
+                        style={{
+                          fontFamily: "FontSCdescript",
+                          fontSize: "14px",
+                          color: "#FFFFFF",
+                        }}
+                      >
+                        Ship Expert V1.1
+                      </Text>
+                    </Text>
+                  </Flex>
+                </div>
               </div>
             </Flex>
           </Col>
