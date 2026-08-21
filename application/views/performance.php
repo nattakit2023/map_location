@@ -72,7 +72,7 @@
                                             <td>
                                                 <a style="color: green;" href="<?php echo base_url($fms_data['file_path']); ?>" target="_blank"><i class="fas fa-eye"></i></a>
                                                 <?php if ($fms_data['file_type'] == 'pdf') { ?>
-                                                    <a href="<?php echo base_url($fms_data['pdf_path']); ?>" target="_blank"><i class="fas fa-file"></i></a>
+                                                    <a href="<?php echo base_url($fms_data['file_path']); ?>" target="_blank"><i class="fas fa-file"></i></a>
                                                 <?php } ?>
                                                 <a style="color: red;" href="#" onclick="deletePerformance(<?= $fms_data['id'] ?>)"><i class="fas fa-trash"></i></a>
                                             </td>

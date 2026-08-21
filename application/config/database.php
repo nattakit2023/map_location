@@ -1,4 +1,6 @@
-<?php  if ( ! defined('BASEPATH')) exit('No direct script access allowed');
+<?php if (!defined("BASEPATH")) {
+    exit("No direct script access allowed");
+}
 /*
 | -------------------------------------------------------------------
 | DATABASE CONNECTIVITY SETTINGS
@@ -54,23 +56,23 @@
 // $active_record = TRUE;
 
 // Example of changing database settings for another environment:
-$db['default']['username'] = "scadmins";
-$db['default']['password'] = "230E6ggu!";
-$db['default']['database'] = "scmonitor";
+$db["default"]["username"] = "scadmins";
+$db["default"]["password"] = "230E6ggu!";
+$db["default"]["database"] = "scmonitor";
 
 // The following values can probably stay the same.
-$db['default']['hostname'] = "103.253.73.230";
-$db['default']['dbdriver'] = "mysqli"; //Updated to latest driver.
-$db['default']['dbprefix'] = "";
-$db['default']['pconnect'] = TRUE;
-$db['default']['db_debug'] = FALSE;
-$db['default']['cache_on'] = FALSE;
-$db['default']['cachedir'] = "";
-$db['default']['char_set'] = "utf8";
-$db['default']['dbcollat'] = "utf8_general_ci";
+$db["default"]["hostname"] = "103.253.73.230";
+$db["default"]["dbdriver"] = "mysqli"; //Updated to latest driver.
+$db["default"]["dbprefix"] = "";
+$db["default"]["pconnect"] = true;
+$db["default"]["db_debug"] = false;
+$db["default"]["cache_on"] = false;
+$db["default"]["cachedir"] = "";
+$db["default"]["char_set"] = "utf8";
+$db["default"]["dbcollat"] = "utf8_general_ci";
 
 $active_group = "default";
-$active_record = TRUE;
+$active_record = true;
 
 /* End of file database.php */
 /* Location: ./application/config/database.php */

@@ -61,11 +61,11 @@ $(document).ready(function () {
       var j = parseInt($("#pendingamount").val());
       return i <= j;
     },
-    ""
+    "",
   );
   // jquery validate
   $(
-    "#add_driver,#vehicle_add,#customer_add,#login,#trip_add,#Income_Expense,#fuel,#track,#geofencesave,#trippayments,.basicvalidation,#smtpconfigtestemail"
+    "#add_driver,#vehicle_add,#customer_add,#login,#trip_add,#Income_Expense,#fuel,#track,#geofencesave,#trippayments,.basicvalidation,#smtpconfigtestemail",
   ).validate({
     errorClass: "invalid-feedback",
     rules: {
@@ -399,15 +399,15 @@ $(document).ready(function () {
   });
 
   $(
-    "#vehiclelisttbl,#driverslisttbl,#triptbl,#custtbl,#fueltbl,#incomexpensetbl"
+    "#vehiclelisttbl,#driverslisttbl,#triptbl,#custtbl,#fueltbl,#incomexpensetbl",
   ).DataTable({
     bLengthChange: false,
     bInfo: false,
     ordering: false,
-    dom: 'Bfrtip', // Add 'B' to the dom options to display buttons
+    dom: "Bfrtip", // Add 'B' to the dom options to display buttons
     buttons: [
-      'excelHtml5' // This adds the Excel export button
-    ]
+      "excelHtml5", // This adds the Excel export button
+    ],
   });
   $("#bookingstbl,#vgeofencetbl,#incomexpenstbl,.datatable").DataTable({
     bLengthChange: false,
@@ -485,7 +485,7 @@ function calculateHeading(latitude1, longitude1, latitude2, longitude2) {
     Math.sin(radLat1) * Math.cos(radLat2) * Math.cos(deltaLon);
   // Calculate heading (bearing)
   // let heading = (Math.atan2(x, y) % (2 * Math.PI)) * (180 / Math.PI);
-  let Z = Math.atan2(y, x);
+  let Z = Math.atan2(x, y);
   let heading = ((Z * 180) / Math.PI + 360) % 360;
 
   // Ensure heading is positive
@@ -512,9 +512,9 @@ function calculateSpeedKnots(lat1, lon1, time1, lat2, lon2, time2) {
   const a =
     Math.sin(dLat / 2) * Math.sin(dLat / 2) +
     Math.cos(radLat1) *
-    Math.cos(radLat2) *
-    Math.sin(dLon / 2) *
-    Math.sin(dLon / 2);
+      Math.cos(radLat2) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2);
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   const distance = R * c; // Distance in nautical miles
   // Calculate time difference in hours
@@ -527,10 +527,28 @@ function calculateSpeedKnots(lat1, lon1, time1, lat2, lon2, time2) {
   return speedKnots;
 }
 
+flatpickr("#fromdate", {
+  enableTime: true,
+  altInput: true,
+  altFormat: "d-m-Y H:i",
+  altInputClass: "form-control",
+  dateFormat: "Y-m-d H:i",
+  time_24hr: true,
+});
+
+flatpickr("#todate", {
+  enableTime: true,
+  altInput: true,
+  altFormat: "d-m-Y H:i",
+  altInputClass: "form-control",
+  dateFormat: "Y-m-d H:i",
+  time_24hr: true,
+});
+
 $("#history_tracking").on("click", function (e) {
   e.preventDefault();
-  var fromdate = $("#fromdate").val() + " 00:00:00";
-  var todate = $("#todate").val() + " 23:59:59";
+  var fromdate = $("#fromdate").val();
+  var todate = $("#todate").val();
   var vechicle = $("#t_vechicle").val();
 
   if (fromdate == "" || todate == "" || vechicle == "") {
@@ -704,7 +722,7 @@ $(".geofenceviewpopup").on("click", function (e) {
         };
         var map = new google.maps.Map(
           document.getElementById("googleMap"),
-          mapProp
+          mapProp,
         );
 
         var AreaCoords = new Array();
